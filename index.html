@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Максимо Дручко — портфолио</title>
+<meta name="description" content="Максимо Дручко: backend и frontend разработка.">
+<style>
+  :root {
+    --bg: #0A0A0B;
+    --panel: #141416;
+    --fg: #F2F2EE;
+    --muted: #8A8A85;
+    --line: #2A2A2E;
+    --acid: #C8FF3D;
+    --display: "Archivo Black", "Arial Black", "Helvetica Neue", sans-serif;
+    --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; }
+  body { margin: 0; font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+
+  header.top {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 24px 0;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 18px; letter-spacing: -0.01em; text-transform: uppercase; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  header.top nav { display: flex; gap: 24px; font-size: 14px; }
+  header.top nav a { text-decoration: none; color: var(--muted); }
+  header.top nav a:hover, header.top nav a:focus-visible { color: var(--acid); }
+
+  .hero { padding: clamp(64px, 12vw, 150px) 0 clamp(56px, 9vw, 110px); border-bottom: 1px solid var(--line); }
+  .hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(54px, 11vw, 170px); line-height: 0.88; letter-spacing: -0.04em;
+    text-transform: uppercase; margin: 0;
+  }
+  .hero h1 .acid { color: var(--acid); }
+  .hero .row {
+    display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 32px; margin-top: 48px;
+  }
+  .hero p { max-width: 40ch; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; margin: 0; color: #D9D9D4; }
+  .pill {
+    display: inline-block; padding: 14px 26px; background: var(--acid); color: #0A0A0B;
+    font-weight: 700; text-decoration: none; font-size: 15px; letter-spacing: 0.01em;
+  }
+  .pill:hover, .pill:focus-visible { background: var(--fg); }
+
+  .label {
+    font-family: var(--display); font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--muted); margin: 0 0 32px;
+  }
+  .label span { color: var(--acid); }
+
+  .projects { padding: 96px 0 40px; }
+  .project {
+    display: grid; grid-template-columns: 120px 1fr; gap: clamp(20px, 4vw, 48px);
+    padding: 40px 0; border-top: 1px solid var(--line);
+  }
+  .project:last-child { border-bottom: 1px solid var(--line); }
+  .project .num { font-family: var(--display); font-size: 56px; line-height: 1; color: var(--line); }
+  .project h3 {
+    font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.4vw, 42px);
+    line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 12px;
+  }
+  .project .kind { color: var(--acid); font-size: 14px; margin: 0 0 14px; }
+  .project p { margin: 0 0 18px; max-width: 58ch; color: #D9D9D4; }
+  .project .result { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+  .metric { font-family: var(--display); font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--acid); }
+  .metric-label { color: var(--muted); font-size: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); color: #CFCFC9; }
+
+  .stack { padding: 80px 0; border-top: 1px solid var(--line); }
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .stack-grid > div { background: var(--bg); padding: 32px 28px; }
+  .stack-grid h4 {
+    font-family: var(--display); font-weight: 400; font-size: 18px; text-transform: uppercase;
+    margin: 0 0 14px; color: var(--acid);
+  }
+  .stack-grid p { margin: 0; color: #D9D9D4; }
+
+  .about { padding: 80px 0; border-top: 1px solid var(--line); display: grid;
+    grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 5vw, 64px); }
+  .about p { margin: 0 0 16px; max-width: 60ch; font-size: 18px; color: #D9D9D4; }
+
+  .contact {
+    padding: 110px 0 120px; border-top: 1px solid var(--line); text-align: left;
+  }
+  .contact .big {
+    display: inline-block; font-family: var(--display); font-size: clamp(42px, 9vw, 130px);
+    line-height: 0.95; letter-spacing: -0.03em; text-decoration: none; text-transform: uppercase;
+  }
+  .contact .big:hover, .contact .big:focus-visible { color: var(--acid); }
+  .contact .note { color: var(--muted); margin: 24px 0 0; }
+
+  footer.end { border-top: 1px solid var(--line); padding: 22px 0; font-size: 13px; color: var(--muted); }
+  footer.end .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 800px) {
+    header.top nav { gap: 14px; font-size: 13px; }
+    .project, .about { grid-template-columns: 1fr; }
+    .project .num { font-size: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="brand"><img class="avatar" src="data:image/jpeg;base64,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" alt="Аватар Максимо Дручко" width="40" height="40">Максимо Дручко</span>
+    <nav aria-label="Разделы">
+      <a href="#projects">работы</a>
+      <a href="#stack">стек</a>
+      <a href="#about">о себе</a>
+      <a href="#contact">контакт</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Бэк, <span class="acid">фронт</span>,<br>без компромиссов.</h1>
+    <div class="row">
+      <p>Проектирую API и базы, строю интерфейсы поверх них и довожу до продакшена. Меньше слоёв, больше результата.</p>
+      <a class="pill" href="#contact">@maxemysius в X</a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="projects" id="projects">
+    <p class="label"><span>01</span> — работы</p>
+
+    <article class="project">
+      <div class="num">01</div>
+      <div>
+        <h3>Сервис учёта заказов для доставки</h3>
+        <p class="kind">Backend · API · PostgreSQL</p>
+        <p>Заменил таблицу в мессенджере на REST API с очередями. Один запрос вместо семи ручных шагов, история изменений и выгрузка для бухгалтерии.</p>
+        <div class="result">
+          <span class="metric">0,2 с</span>
+          <span class="metric-label">ответ списка заказов, было 4 секунды</span>
+        </div>
+        <ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li></ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="num">02</div>
+      <div>
+        <h3>Панель мониторинга для сети кофеен</h3>
+        <p class="kind">Frontend · React · WebSocket</p>
+        <p>Продажи, остатки и очередь на кухне обновляются без перезагрузки. Таблицы на тысячах строк работают без подвисаний.</p>
+        <div class="result">
+          <span class="metric">38 мс</span>
+          <span class="metric-label">от кассы до экрана на кухне</span>
+        </div>
+        <ul class="tags"><li>TypeScript</li><li>React</li><li>WebSocket</li><li>Vite</li></ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="num">03</div>
+      <div>
+        <h3>Импорт прайсов от поставщиков</h3>
+        <p class="kind">Backend · фоновые задачи</p>
+        <p>CSV и Excel от двадцати поставщиков приводятся к одной схеме. Ошибки в строках уходят в отчёт, а не валят весь импорт.</p>
+        <div class="result">
+          <span class="metric">20</span>
+          <span class="metric-label">форматов поставщиков в одной схеме</span>
+        </div>
+        <ul class="tags"><li>Python</li><li>Celery</li><li>pytest</li><li>S3</li></ul>
+      </div>
+    </article>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="stack" id="stack">
+    <p class="label"><span>02</span> — стек</p>
+    <div class="stack-grid">
+      <div><h4>Backend</h4><p>Python, FastAPI, Django, Node.js, очереди задач, REST и GraphQL.</p></div>
+      <div><h4>Данные</h4><p>PostgreSQL, Redis, миграции, индексы, схема под реальную нагрузку.</p></div>
+      <div><h4>Frontend</h4><p>TypeScript, React, состояние и формы, WebSocket, доступность.</p></div>
+      <div><h4>Инфра</h4><p>Docker, GitHub Actions, деплой на VPS, логи и мониторинг ошибок.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="about" id="about">
+    <p class="label"><span>03</span> — о себе</p>
+    <div>
+      <p>Я из тех, кто не доверяет коду, который не видел под нагрузкой. Каждая строчка проходит через прод, пока кто-нибудь не уронит её в три часа ночи. Тогда и понимаешь, что написано на самом деле.</p>
+      <p>Бэкенд и фронтенд для меня одна система: ни один экран не загружается быстрее, чем позволяет самый медленный запрос под ним. Поэтому я сам проектирую схему, сам пишу API и сам рисую интерфейс поверх него. Чужие слои между ними не ставлю.</p>
+      <p>Не разношу код по пяти слоям ради красоты. Одного модуля хватает, пока он не перестал помещаться в голове. Тесты пишу такие, чтобы они падали по делу и никогда не врали про зелёный цвет.</p>
+      <p>Работаю с тем, что делает продукт лучше. Всё остальное, по моему мнению, шум.</p>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="contact" id="contact">
+    <p class="label"><span>04</span> — контакт</p>
+    <a class="big" href="https://x.com/maxemysius">@maxemysius</a>
+    <p class="note">Пишите в X.</p>
+  </section>
+</div>
+
+<footer class="end">
+  <div class="wrap">
+    <span>Максимо Дручко</span>
+    <span>backend · frontend</span>
+  </div>
+</footer>
+
+</body>
+</html>
