@@ -18,7 +18,7 @@
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; }
-  body { margin: 0; font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
 
@@ -35,8 +35,8 @@
   .hero { padding: clamp(64px, 12vw, 150px) 0 clamp(56px, 9vw, 110px); border-bottom: 1px solid var(--line); }
   .hero h1 {
     font-family: var(--display); font-weight: 400;
-    font-size: clamp(54px, 11vw, 170px); line-height: 0.88; letter-spacing: -0.04em;
-    text-transform: uppercase; margin: 0;
+    font-size: clamp(30px, 8.6vw, 170px); line-height: 0.9; letter-spacing: -0.04em;
+    text-transform: uppercase; margin: 0; overflow-wrap: break-word;
   }
   .hero h1 .acid { color: var(--acid); }
   .hero .row {
@@ -63,8 +63,8 @@
   .project:last-child { border-bottom: 1px solid var(--line); }
   .project .num { font-family: var(--display); font-size: 56px; line-height: 1; color: var(--line); }
   .project h3 {
-    font-family: var(--display); font-weight: 400; font-size: clamp(26px, 3.4vw, 42px);
-    line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 12px;
+    font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3.4vw, 42px);
+    line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; margin: 0 0 12px; overflow-wrap: break-word;
   }
   .project .kind { color: var(--acid); font-size: 14px; margin: 0 0 14px; }
   .project p { margin: 0 0 18px; max-width: 58ch; color: #D9D9D4; }
@@ -75,7 +75,7 @@
   .tags li { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); color: #CFCFC9; }
 
   .stack { padding: 80px 0; border-top: 1px solid var(--line); }
-  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .stack-grid > div { background: var(--bg); padding: 32px 28px; }
   .stack-grid h4 {
     font-family: var(--display); font-weight: 400; font-size: 18px; text-transform: uppercase;
@@ -91,8 +91,8 @@
     padding: 110px 0 120px; border-top: 1px solid var(--line); text-align: left;
   }
   .contact .big {
-    display: inline-block; font-family: var(--display); font-size: clamp(42px, 9vw, 130px);
-    line-height: 0.95; letter-spacing: -0.03em; text-decoration: none; text-transform: uppercase;
+    display: inline-block; font-family: var(--display); font-size: clamp(30px, 9vw, 130px);
+    line-height: 0.95; letter-spacing: -0.03em; text-decoration: none; text-transform: uppercase; overflow-wrap: anywhere;
   }
   .contact .big:hover, .contact .big:focus-visible { color: var(--acid); }
   .contact .note { color: var(--muted); margin: 24px 0 0; }
@@ -115,7 +115,38 @@
 
 <div class="wrap">
   <header class="top">
-    <span class="brand"><img class="avatar" src="data:image/jpeg;base64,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" alt="Аватар Максимо Дручко" width="40" height="40">Максимо Дручко</span>
+    <span class="brand"><img class="avatar" src="data:image/jpeg;base64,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
+wO4NzHpiwYIT/9k=" alt="Аватар Максимо Дручко" width="40" height="40">Максимо Дручко</span>
     <nav aria-label="Разделы">
       <a href="#projects">работы</a>
       <a href="#stack">стек</a>
